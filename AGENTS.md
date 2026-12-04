@@ -1,6 +1,6 @@
 # Record Hub development
 
-Scope: independent static Record Hub V1.1.2. Preserve MyTool and all original user data. No backend, login, cloud database, or paid core dependency. Changes stay within record-hub.
+Scope: independent static Record Hub V1.1.3. Preserve MyTool and all original user data. No backend, login, cloud database, or paid core dependency. Changes stay within record-hub.
 
 Use transactional IndexedDB migrations. Never reset existing databases during updates. Sanitize imported rich text; retain stable IDs and deterministic conflict copies. Preserve category/history links and embedded attachments. Backups require validation before a write transaction; failed import must leave existing data intact.
 
@@ -13,3 +13,10 @@ Capacity changes stay in DataCapacity/capacity worker and backup guards. Preserv
 V1.1.1：分类操作改为可点击菜单与网页内弹窗；记录支持编辑区选择、拖拽、列表菜单移动（含未分类）。记录移动仅更新 category/updated，按现有保存队列顺序写入，不改正文与历史。分类路径显示完整层级。数据库与备份格式不变。
 
 V1.1.2：文字字号支持常用值与 8–96px 自定义值；段落面板支持行距、0–200px 自定义段前/后间距、对齐、24px 步进缩进、全文选择及清除格式。自定义输入离开输入框后应用。新建空白记录默认 16px/1.5倍/段前0/段后8px，可在偏好设置独立保存。模板、复制及已有记录保持原格式；排版以 HTML 样式存入正文，不变更数据库与 ZIP 格式。
+
+
+V1.1.3：网页非模态 details 菜单统一支持外部点击、切换菜单、操作后及 Esc 关闭；内部输入不在 pointerdown 时关闭。原生 select/颜色选择器沿用浏览器自身关闭行为，选择提交后关闭其网页父菜单；模态对话框不使用外部点击关闭。编辑器及模板编辑共用 RichEditor 扩展与工具栏，保留 V1.1.2 排版。
+
+内置模板共19种，分日常办公、游戏运营、项目开发、资料与个人四组。模板中心支持内容搜索、分组预览、收藏、最近使用、复制、恢复默认、一键创建；自定义模板支持可视化编辑、分组和删除。顶部“模板”入口用于新建时选择，原新建按钮继续创建空白记录。
+
+模板增量升级由稳定 builtinKey/id 识别。可确认未改的旧五种占位模板原地升级并保留旧 ID；无法确认是系统默认的同名/修改内容保留为自定义，不猜测覆盖。用户改过的新内置模板按 baseHtml 比对后保留；恢复默认必须主动确认。初始化可重复运行而不增加内置项。新增模板属性为可选字段，无数据库结构和 ZIP 格式变化，旧备份仍可加载，分组/收藏/最近使用信息随 templates 导出恢复。
