@@ -1,5 +1,9 @@
 # Record Hub V1.0.0
 
+正式网页：https://jinrimiao.github.io/record-hub/
+
+独立仓库：https://github.com/jinrimiao/record-hub
+
 个人记录中心：React + TypeScript + Vite + Tiptap + Dexie + JSZip。纯静态网页，无账号、后台、云数据库或收费核心功能。数据仅保存在当前浏览器 IndexedDB。
 
 ## 本地运行及构建
