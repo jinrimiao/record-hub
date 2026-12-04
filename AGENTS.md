@@ -1,7 +1,9 @@
 # Record Hub development
 
-Scope: independent static React/TypeScript application. Preserve MyTool and all original user data. No backend, login, cloud database, or paid core dependency. Target V1.0 is not yet accepted; see README for real completion boundaries.
+Scope: independent static Record Hub V1.0.0. Preserve MyTool and all original user data. No backend, login, cloud database, or paid core dependency. Changes stay within record-hub.
 
-Use transactional IndexedDB migrations. Never reset existing databases during updates. Sanitize imported rich text. Stable IDs and conflict copies must preserve user records and history. Backup/import and persistence require real isolated browser acceptance. Keep dependencies, runtime data, browser profiles and dist out of Git. Do not declare release until all requested features and critical migration scenarios pass.
+Use transactional IndexedDB migrations. Never reset existing databases during updates. Sanitize imported rich text; retain stable IDs and deterministic conflict copies. Preserve category/history links and embedded attachments. Backups require validation before a write transaction; failed import must leave existing data intact.
 
-Current implementation and verification: see README.md. Next work: complete missing editing controls and category ordering, strengthen validation and merge deduplication, exercise full browser acceptance, review licenses, then publish with authorized GitHub repository access.
+Use isolated browser contexts for acceptance. Run npm run build and npm test after relevant changes. Keep dependencies, runtime data, backups, screenshots/test-results and dist out of Git. The standalone repository must include only this directory's history, never the parent MyTool repository.
+
+V1.0.0 implementation and operating limits: README.md and USAGE.md. Actual acceptance evidence and remaining boundaries: TESTING.md. GitHub Pages workflow lives in .github/workflows/pages.yml for the independent repository.
