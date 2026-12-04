@@ -1,4 +1,4 @@
-# Record Hub V1.1.0
+# Record Hub V1.1.1
 
 正式网页：https://jinrimiao.github.io/record-hub/
 
@@ -44,3 +44,5 @@ Node.js 22+；在本目录执行 `npm ci`、`npm run dev`。执行 `npm run buil
 - 原 V1.0.0 导入的 JSON 长度兼容规则保持不变（300 Mi 字符）；新备份采用更保守的 UTF-8 字节限制，保证新导出不会因字符/字节差异突破加载门槛。不提高上限，不更换 ZIP 格式。
 
 验证命令：`npm run build`；`npm test -- capacity.spec.ts migration.spec.ts upgrade.spec.ts`。容量边界测试使用小数据及模拟超限结果，不分配数百 MiB 测试资源。
+
+V1.1.1：分类操作改为可点击菜单与网页内弹窗；记录支持编辑区选择、拖拽、列表菜单移动（含未分类）。记录移动仅更新 category/updated，按现有保存队列顺序写入，不改正文与历史。分类路径显示完整层级。数据库与备份格式不变。
