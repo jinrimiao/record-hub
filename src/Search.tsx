@@ -1,0 +1,3 @@
+import type {ReactNode} from 'react';
+export function highlight(value:string,keyword:string):ReactNode{const needle=keyword.trim().toLowerCase();if(!needle)return value;const parts:ReactNode[]=[];const hay=value.toLowerCase();let start=0,at=hay.indexOf(needle);while(at>=0){parts.push(value.slice(start,at),<mark key={at}>{value.slice(at,at+needle.length)}</mark>);start=at+needle.length;at=hay.indexOf(needle,start);}parts.push(value.slice(start));return parts;}
+export function excerpt(value:string,keyword:string,length:number){const at=value.toLowerCase().indexOf(keyword.trim().toLowerCase());const start=keyword.trim()&&at>=0?Math.max(0,at-15):0;return(start?'…':'')+value.slice(start,start+length);}
