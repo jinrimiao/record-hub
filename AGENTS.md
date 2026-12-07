@@ -1,6 +1,6 @@
 # Record Hub development
 
-Scope: independent static Record Hub V1.1.3. Preserve MyTool and all original user data. No backend, login, cloud database, or paid core dependency. Changes stay within record-hub.
+Scope: independent static 个人记录中心 V1.1.4. Preserve MyTool and all original user data. No backend, login, cloud database, or paid core dependency. Changes stay within record-hub.
 
 Use transactional IndexedDB migrations. Never reset existing databases during updates. Sanitize imported rich text; retain stable IDs and deterministic conflict copies. Preserve category/history links and embedded attachments. Backups require validation before a write transaction; failed import must leave existing data intact.
 
@@ -20,3 +20,5 @@ V1.1.3：网页非模态 details 菜单统一支持外部点击、切换菜单�
 内置模板共19种，分日常办公、游戏运营、项目开发、资料与个人四组。模板中心支持内容搜索、分组预览、收藏、最近使用、复制、恢复默认、一键创建；自定义模板支持可视化编辑、分组和删除。顶部“模板”入口用于新建时选择，原新建按钮继续创建空白记录。
 
 模板增量升级由稳定 builtinKey/id 识别。可确认未改的旧五种占位模板原地升级并保留旧 ID；无法确认是系统默认的同名/修改内容保留为自定义，不猜测覆盖。用户改过的新内置模板按 baseHtml 比对后保留；恢复默认必须主动确认。初始化可重复运行而不增加内置项。新增模板属性为可选字段，无数据库结构和 ZIP 格式变化，旧备份仍可加载，分组/收藏/最近使用信息随 templates 导出恢复。
+
+V1.1.4：数据管理顶部提供完整备份、分类导出、合并加载和完整恢复入口；容量卡片、低比例精细展示、KiB/MiB/GiB 自适应单位及可折叠详情。网页展示名称统一为个人记录中心；RecordHub 数据库、内部标识、ZIP 格式、仓库和访问地址保持不变。本轮只调整 UI/格式化显示，未修改备份算法及容量阈值。
