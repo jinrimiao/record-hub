@@ -36,3 +36,13 @@ category.spec.ts 在隔离 Edge 上验证分类菜单、子分类新建、重命
 
 ## V1.1.5（2026-12-07）
 隔离 Edge 使用虚拟记录验收通过：在收藏视图同时启用状态与标签过滤时，标题/正文/父子分类/标签仍可全局匹配，高亮及计数正确；空结果清除旧编辑视图，清空恢复先前筛选。表格上下加行、左右加列、删行列、删整表、禁用状态、撤销重做、刷新持久化及 ZIP 独立上下文恢复通过，并核对未删除单元格内容保留。问题来源：搜索原先与本地过滤条件求交且未同步选中项；表格工具栏缺少选区保护及表格上下文判断，失去单元格上下文时命令无效且无提示。
+
+
+## V1.1.6 targeted acceptance — 2026-12-09
+- TypeScript + production build passed. Existing Tiptap module-directive and bundle-size warnings remain non-blocking.
+- Isolated real Microsoft Edge (Playwright), virtual data: 7 targeted cases passed across v116.spec.ts, typography.spec.ts and search-table.spec.ts (sticky assertion corrected for the existing 18px article padding and rerun passed).
+- Verified card favorite/pin toggles, duplicate, both trash entry points, immediate edit/delete, cleared editor/list, reload, restore with final edit intact, confirmed permanent delete.
+- Verified sticky toolbar geometry after long-document scroll, scrolled title, font/paragraph controls, table insert/add-row, dark mode and 900px viewport.
+- Verified new blank 16px/line1; legacy saved 20px/1.75 retained; default spacing/alignment autosave, preview, reload, reset; ZIP import into independent browser context retained defaults; existing note unchanged.
+- Relevant regressions: global search, table directions/delete/undo/redo/reload/ZIP; typography selection, history restoration and ZIP.
+- No production user data used; browser contexts disposed. No schema or backup-format migration introduced.
