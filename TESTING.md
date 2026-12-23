@@ -46,3 +46,7 @@ category.spec.ts 在隔离 Edge 上验证分类菜单、子分类新建、重命
 - Verified new blank 16px/line1; legacy saved 20px/1.75 retained; default spacing/alignment autosave, preview, reload, reset; ZIP import into independent browser context retained defaults; existing note unchanged.
 - Relevant regressions: global search, table directions/delete/undo/redo/reload/ZIP; typography selection, history restoration and ZIP.
 - No production user data used; browser contexts disposed. No schema or backup-format migration introduced.
+
+## V1.1.7 targeted acceptance — 2026-12-23
+
+本次使用隔离 Chromium（当前环境无 Edge 可执行程序），真实浏览器 UI 操作，不使用用户记录库。TypeScript/生产构建通过，保留原有体积提示。12 项通过：selection.spec.ts（2）、typography.spec.ts（2）、search-table.spec.ts（2）、templates.spec.ts（3）、v116.spec.ts（3）。新增测试覆盖全文按钮、Ctrl+A、鼠标局部拖选、连续字号/段落/颜色/高亮与加粗、清除格式、刷新持久化及切换记录；旧测试覆盖表格、吸顶、默认设置、历史及 ZIP 恢复。原生颜色值通过浏览器输入控件设置进行验证。

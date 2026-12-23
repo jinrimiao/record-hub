@@ -1,6 +1,6 @@
 # Record Hub development
 
-Scope: independent static 个人记录中心 V1.1.6. Preserve MyTool and all original user data. No backend, login, cloud database, or paid core dependency. Changes stay within record-hub.
+Scope: independent static 个人记录中心 V1.1.7. Preserve MyTool and all original user data. No backend, login, cloud database, or paid core dependency. Changes stay within record-hub.
 
 Use transactional IndexedDB migrations. Never reset existing databases during updates. Sanitize imported rich text; retain stable IDs and deterministic conflict copies. Preserve category/history links and embedded attachments. Backups require validation before a write transaction; failed import must leave existing data intact.
 
@@ -32,3 +32,6 @@ V1.1.5：顶部搜索为独立全局视图，不叠加分类、标签、状态�
 - 右侧完整富文本工具栏吸顶，标题及元信息随正文滚动；菜单保持可操作，模态窗口位于工具栏上方。
 - 偏好设置提供独立默认正文排版、对齐、实时预览、自动保存及恢复系统默认。系统默认为16px、1倍行距、段前0px、段后8px、左对齐。旧版显式保存的行距继续保留；只影响新空白记录，已有记录与模板不改写。
 - 沿用 recordLayout 偏好和 HTML 样式，无数据库结构、ZIP 格式或访问地址变更。
+
+## V1.1.7（2026-12-23）
+- 富文本工具栏共享 ToolbarSelection：保护完整/局部选区，原生控件仍可获得焦点，排版命令同步执行并恢复焦点；不跨文档复用旧选区。表格上下文命令、菜单关闭、吸顶及自动保存不变。
